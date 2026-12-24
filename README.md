@@ -1,6 +1,6 @@
 # hexlab
 
-Three small tools that run entirely in the browser.
+Two small tools that run entirely in the browser.
 
 ![Wave Lab, double slit scene](docs/wave-lab.png)
 
@@ -8,7 +8,6 @@ Three small tools that run entirely in the browser.
 | --- | --- |
 | **Repo Doctor** (`/doctor/`) | Scores every GitHub repository: CI status per workflow, committed build output, env files, missing tests, README and license. |
 | **Wave Lab** (`/waves/`) | A 3D pool driven by a finite-difference solver for the 2D wave equation. Draw walls, run a double slit, cross the CFL limit. |
-| **Uzbek Text** (`/text/`) | Converts between Cyrillic, current Latin and the reformed Latin alphabet. Also a [standalone package](packages/uzbek-text). |
 
 ## Run
 

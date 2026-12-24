@@ -14,7 +14,6 @@ export default defineConfig({
         home: page('./index.html'),
         doctor: page('./doctor/index.html'),
         waves: page('./waves/index.html'),
-        text: page('./text/index.html'),
       },
     },
   },

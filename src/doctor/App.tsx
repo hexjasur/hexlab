@@ -169,7 +169,6 @@ export function App() {
         <nav>
           <a href="../doctor/" aria-current="page">Repo Doctor</a>
           <a href="../waves/">Wave Lab</a>
-          <a href="../text/">Uzbek Text</a>
         </nav>
       </header>
       <main className="wrap">

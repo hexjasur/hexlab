@@ -1,7 +1,0 @@
-h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 1rem; }
-.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: end; }
-.columns label, .result { display: grid; gap: .6rem; }
-#targets { display: flex; flex-wrap: wrap; gap: .4rem; }
-textarea { width: 100%; min-height: 45vh; resize: vertical; line-height: 1.7; }
-#output { background: var(--panel-2); }
-@media (max-width: 760px) { .columns { grid-template-columns: 1fr; } textarea { min-height: 28vh; } }

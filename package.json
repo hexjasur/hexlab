@@ -7,12 +7,9 @@
   "engines": {
     "node": ">=22.18"
   },
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && npm run build -w @hexjasur/uzbek-text && vite build",
+    "build": "npm run typecheck && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "preview": "vite preview",
