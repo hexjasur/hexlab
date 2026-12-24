@@ -59,6 +59,17 @@ describe('scan', () => {
     expect(result.repos[0].findings.find((f) => f.id === 'readme')?.ok).toBe(false);
   });
 
+  it('works with an Actions token, which cannot read /user', async () => {
+    const fetcher = (async (url: string | URL | Request) => {
+      const path = String(url);
+      if (path.endsWith('/user')) return new Response('{}', { status: 403 });
+      if (path.includes('/users/me/repos')) return Response.json(listing[1]);
+      return Response.json(path.includes('/git/trees/') ? { tree: [] } : { workflow_runs: [] });
+    }) as typeof fetch;
+    const result = await scan('me', { token: 'ghs_x', fetcher });
+    expect(result.repos.map((r) => r.name)).toEqual(['demo']);
+  });
+
   it('stops with a clear message at the rate limit', async () => {
     await expect(scan('me', { fetcher: api({ '/users/me/repos': listing, '/git/trees/': [403, {}], '/actions/runs': [403, {}] }) })).rejects.toThrow('rate limit');
   });

@@ -55,9 +55,13 @@ const toMeta = (r: any): RepoMeta => ({
 async function listRepos(get: Client, owner: string, authenticated: boolean): Promise<RepoMeta[]> {
   let base = `/users/${encodeURIComponent(owner)}/repos?type=owner`;
   if (authenticated) {
-    const me = await get<{ login: string }>('/user');
+    // App tokens, such as the one GitHub Actions provides, have no user and get 403 here.
+    const me = await get<{ login: string }>('/user').catch((error) => {
+      if (error instanceof GitHubError && error.status === 403 && !error.rateLimited) return null;
+      throw error;
+    });
     // Only the token owner's own listing includes private repositories.
-    if (me.login.toLowerCase() === owner.toLowerCase()) base = '/user/repos?affiliation=owner';
+    if (me?.login.toLowerCase() === owner.toLowerCase()) base = '/user/repos?affiliation=owner';
   }
   const all: RepoMeta[] = [];
   for (let page = 1; ; page++) {
