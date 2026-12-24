@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uzbek Text · hexlab</title>
+    <meta name="description" content="Convert Uzbek text between Cyrillic, current Latin and the reformed Latin alphabet." />
+    <link rel="icon" href="../favicon.svg" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../">hex<b>lab</b></a>
+      <nav><a href="../doctor/">Repo Doctor</a><a href="../waves/">Wave Lab</a><a href="../text/" aria-current="page">Uzbek Text</a></nav>
+    </header>
+    <main class="wrap">
+      <h1>Uzbek Text</h1>
+      <p class="muted">Three alphabets, one click. Everything runs in your browser; links and code are left untouched.</p>
+      <div class="columns">
+        <label>Your text <span id="detected" class="muted"></span>
+          <textarea id="input" spellcheck="false">O‘zbekiston yoshlari shaharda g‘alaba qozondi. Batafsil: https://example.uz</textarea>
+        </label>
+        <div class="result">
+          <div id="targets" role="group" aria-label="Convert to">
+            <button data-to="new" aria-pressed="true">New Latin</button>
+            <button data-to="latin">Current Latin</button>
+            <button data-to="cyrillic">Cyrillic</button>
+            <button id="copy">Copy</button>
+          </div>
+          <textarea id="output" readonly aria-label="Result"></textarea>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/text/main.ts"></script>
+  </body>
+</html>

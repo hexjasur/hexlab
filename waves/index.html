@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wave Lab · hexlab</title>
+    <meta name="description" content="Drop stones into a 3D pool, build walls and watch a numerical scheme go unstable." />
+    <link rel="icon" href="../favicon.svg" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../">hex<b>lab</b></a>
+      <nav><a href="../doctor/">Repo Doctor</a><a href="../waves/" aria-current="page">Wave Lab</a><a href="../text/">Uzbek Text</a></nav>
+    </header>
+    <main id="lab">
+      <canvas id="pool" aria-label="3D water surface"></canvas>
+      <aside class="panel">
+        <h1>Wave Lab</h1>
+        <p class="muted">The 2D wave equation, solved live by an explicit finite-difference scheme.</p>
+        <fieldset><legend>Pointer</legend>
+          <button data-tool="drop" aria-pressed="true">Drop</button>
+          <button data-tool="wall">Wall</button>
+          <button data-tool="erase">Erase</button>
+          <button data-tool="orbit">Rotate</button>
+        </fieldset>
+        <fieldset><legend>Scenes</legend>
+          <button data-scene="pool">Calm pool</button>
+          <button data-scene="rain">Rain</button>
+          <button data-scene="slits">Double slit</button>
+          <button data-scene="blowup">Break it</button>
+        </fieldset>
+        <label>Time step (Courant number) <output id="courantOut"></output>
+          <input id="courant" type="range" min="0.1" max="0.75" step="0.005" value="0.5" />
+        </label>
+        <p id="stability" class="status" role="status"></p>
+        <label>Damping <input id="damping" type="range" min="0" max="0.02" step="0.0005" value="0.001" /></label>
+        <label class="row"><input id="absorb" type="checkbox" /> Absorbing edges</label>
+        <div class="row"><button id="pause">Pause</button><button id="reset">Reset</button></div>
+        <label>Total energy <svg id="energy" viewBox="0 0 200 40" preserveAspectRatio="none"><polyline /></svg></label>
+        <p class="formula">uⁿ⁺¹ = 2uⁿ − uⁿ⁻¹ + C²·Δuⁿ<br />stable while C ≤ 1/√2 ≈ 0.707</p>
+      </aside>
+    </main>
+    <script type="module" src="/src/waves/main.ts"></script>
+  </body>
+</html>

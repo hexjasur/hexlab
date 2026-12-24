@@ -1,0 +1,8 @@
+main h1 { font-size: clamp(3rem, 10vw, 6.5rem); margin-top: 8vh; }
+main h1 em { color: var(--terra); }
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 3rem; }
+.cards a { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; text-decoration: none; color: var(--text); transition: transform .15s, border-color .15s; }
+.cards a:hover { transform: translateY(-4px); border-color: var(--sage); }
+.cards span { color: var(--gold); font-family: ui-monospace, monospace; }
+.cards h2 { margin: 2rem 0 .5rem; font-size: 1.8rem; }
+.cards p { color: var(--muted); margin: 0; }
