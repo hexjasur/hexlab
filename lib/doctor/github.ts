@@ -94,7 +94,9 @@ async function inspect(get: Client, repo: RepoMeta): Promise<RepoReport> {
     }),
     soft<Run[]>('workflow runs', [], async () => {
       const data = await get<{ workflow_runs: any[] }>(`/repos/${repo.fullName}/actions/runs?branch=${branch}&per_page=30`);
-      return data.workflow_runs.map((r) => ({
+      // Dependabot's own update jobs are not the project's CI.
+      const own = data.workflow_runs.filter((r) => !r.path?.startsWith('dynamic/dependabot/'));
+      return own.map((r) => ({
         workflowId: r.workflow_id,
         name: r.name,
         status: r.status,

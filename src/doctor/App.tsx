@@ -10,7 +10,7 @@ type Sort = 'score' | 'recent' | 'name';
 
 const FILTERS: [Filter, string, (r: RepoReport) => boolean][] = [
   ['own', 'My projects', isOwnActive],
-  ['failing', 'Failing CI', (r) => r.ci === 'failing'],
+  ['failing', 'Failing CI', (r) => isOwnActive(r) && r.ci === 'failing'],
   ['attention', 'Needs care', (r) => isOwnActive(r) && r.score < 80],
   ['forks', 'Forks', (r) => r.fork],
   ['all', 'Everything', () => true],

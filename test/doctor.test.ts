@@ -70,6 +70,12 @@ describe('scan', () => {
     expect(result.repos.map((r) => r.name)).toEqual(['demo']);
   });
 
+  it('ignores Dependabot update jobs', async () => {
+    const workflow_runs = [{ workflow_id: 1, path: 'dynamic/dependabot/dependabot-updates', status: 'completed', conclusion: 'failure', created_at: '2026-12-01T00:00:00Z' }];
+    const result = await scan('me', { fetcher: api({ '/users/me/repos': listing, '/git/trees/': [200, { tree: [] }], '/actions/runs': [200, { workflow_runs }] }) });
+    expect(result.repos[0].ci).toBe('none');
+  });
+
   it('stops with a clear message at the rate limit', async () => {
     await expect(scan('me', { fetcher: api({ '/users/me/repos': listing, '/git/trees/': [403, {}], '/actions/runs': [403, {}] }) })).rejects.toThrow('rate limit');
   });
