@@ -52,7 +52,7 @@ Forks and archived repositories are listed but left out of the average.
 
 ## Deploy
 
-Push to `main`, then set **Settings → Pages → Source** to **GitHub Actions**.
+Push to `master`, then set **Settings → Pages → Source** to **GitHub Actions**.
 
 ## License
 

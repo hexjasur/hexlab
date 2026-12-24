@@ -1,7 +1,7 @@
 name: Deploy
 on:
   push:
-    branches: [main]
+    branches: [master]
   schedule:
     - cron: '17 */6 * * *' # refresh the Repo Doctor snapshot
   workflow_dispatch:
